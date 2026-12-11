@@ -1,0 +1,4 @@
+.watch.lock
+watch.log
+launchd.out.log
+launchd.err.log
