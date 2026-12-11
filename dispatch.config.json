@@ -17,7 +17,9 @@
         "-p",
         "{prompt}",
         "--output-format",
-        "json"
+        "json",
+        "--permission-mode",
+        "acceptEdits"
       ],
       "note": "Claude Pro枠。--bare を付けないこと（APIキー必須＝従量課金になる）。",
       "strip_env": [
