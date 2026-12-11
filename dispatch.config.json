@@ -1,1 +1,38 @@
-{"agents":{"antigravity":{"command":["agy","-p","{prompt}","--output-format","json"],"note":"Google AI Pro枠。フラグは agy --help で要確認。違う場合はここを書き換える。","strip_env":[]},"claude":{"command":["claude","-p","{prompt}","--output-format","json"],"note":"Claude Pro枠。--bare を付けないこと（APIキー必須＝従量課金になる）。","strip_env":["ANTHROPIC_API_KEY"]},"copilot":{"command":["copilot","-p","{prompt}"],"note":"無料枠。補完中心、重い仕事は割り当てない。","strip_env":[]}},"default_timeout_sec":1800}
+{
+  "agents": {
+    "antigravity": {
+      "command": [
+        "/Users/kazufumi/.local/bin/agy",
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "note": "Google AI Pro枠。フラグは agy --help で要確認。違う場合はここを書き換える。",
+      "strip_env": []
+    },
+    "claude": {
+      "command": [
+        "/Users/kazufumi/.local/bin/claude",
+        "-p",
+        "{prompt}",
+        "--output-format",
+        "json"
+      ],
+      "note": "Claude Pro枠。--bare を付けないこと（APIキー必須＝従量課金になる）。",
+      "strip_env": [
+        "ANTHROPIC_API_KEY"
+      ]
+    },
+    "copilot": {
+      "command": [
+        "/Users/kazufumi/.local/bin/copilot",
+        "-p",
+        "{prompt}"
+      ],
+      "note": "無料枠。補完中心、重い仕事は割り当てない。",
+      "strip_env": []
+    }
+  },
+  "default_timeout_sec": 1800
+}
