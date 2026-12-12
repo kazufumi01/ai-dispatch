@@ -1,0 +1,22 @@
+{
+  "id": "001-spec-params",
+  "title": "SPEC.md パラメータ表の抽出",
+  "agent": "claude",
+  "project": "/Users/kazufumi/Developer/ReverbAnatomyLab",
+  "status": "done",
+  "started_at": "2026-12-12T15:55:48+09:00",
+  "finished_at": "2026-12-12T15:58:09+09:00",
+  "duration_sec": 141.3,
+  "exit_code": 0,
+  "result_text": "パラメータ表を SPEC.md に入れましたが、217件すべての行は入れていません。全量の表は今までどおり PARAMS.md に置いています。12-07 に「全217行は PARAMS.md に分けて SPEC.md を軽くする」と DECISIONS.md で決めていて、蒸し返さないルールに当たるためです。SPEC.md にも全部書く場合は指示をください。\n\n## やったこと\n- **照合**：JUCE の APVTS 定義（`Source/Params.h` の `makeLayout()`）と PARAMS.md の217件を、目で1件ずつ突き合わせました。範囲・デフォルト・単位に食い違いはありません。件数も ID の並び順もソースと一致しています。\n  - スクリプトでの照合は、一時ファイルへの書き込みが許可されず実行できませんでした。機械照合は**未確認**です。\n- **SPEC.md「パラメータ一覧」に追記**：\n  - 正本は `Params.h` の `makeLayout()` だと明記\n  - 型ごとの件数：数値（Float）146／整数（Int）5／選択肢（Choice）44／ON/OFF（Bool）22\n  - 主要12パラメーターの表（名前・ID・範囲・デフォルト・単位）\n  - 「要確認」4点の一覧\n- **PARAMS.md**：冒頭に「APVTS 定義が正」と照合した日付を書き足しました。\n- **バージョン**：1.1.8 のままです。ドキュメントだけの変更で、プラグイン本体は触っていません。\n\n## 決めたこと（DECISIONS.md に追記）\n- パラメータの正本は APVTS 定義です。SPEC.md には要約と要確認だけを書き、全量は PARAMS.md に置きます。\n\n## 残課題（SPEC.md の「要確認」）\n1. **単位が空の数値パラメーター18件**：音源と聴取位置の座標4件（`srcX` など）、`growth`、EQ の Q 6件、RT の Q 5件、`erBal`、`tEdW`。単位を付けるか未定です。\n2. **DAW に表示される名前の重複（今回新たに見つけたもの）**\n   - `out` と `outMode` がどちらも「Output」\n   - `tailLvl` と `tLvl` がどちらも「Tail Level」\n\n   DAW のオートメーション一覧で見分けられません。名前を変えても ID が同じなら、既存セッションの音は変わりません。\n3. **今のメイン画面に出ていない11件**：旧版との互換用 3件、IR Fit 由来 7件、`tBody` 1件。画面に出すかは未定です。\n4. **`outByp` と `outWet` の型**：中身は ON/OFF なのに、型が選択肢（Off/On）になっています。型を変えると保存済みの値の読み方が変わるおそれがあるので、今は変えていません。\n\nHANDOFF.md は「現在地」の最終更新・済んだこと・次にやることを更新済みです。git commit はまだしていません。",
+  "stderr_tail": "",
+  "command": [
+    "/Users/kazufumi/.local/bin/claude",
+    "-p",
+    "まず SPEC.md / HANDOFF.md / DECISIONS.md を読んでから始めてください。\n\nReverbAnatomyLabのソースからパラメータ表を抜き出して SPEC.md に書いてください。名前・範囲・デフォル...",
+    "--output-format",
+    "json",
+    "--permission-mode",
+    "acceptEdits"
+  ]
+}
