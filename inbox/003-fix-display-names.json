@@ -1,0 +1,9 @@
+{
+  "id": "003-fix-display-names",
+  "agent": "claude",
+  "project": "/Users/kazufumi/Developer/ReverbAnatomyLab",
+  "title": "DAW表示名の重複2組を修正",
+  "prompt": "まず SPEC.md / HANDOFF.md / DECISIONS.md を読んでから始めてください。\n\nタスク001の報告で見つかったDAW表示名の重複2組を修正してください。\n- out と outMode がどちらも \"Output\"\n- tailLvl と tLvl がどちらも \"Tail Level\"\n\n条件:\n- パラメータIDは絶対に変更しないこと（既存セッション互換のため）。変えるのは表示名だけ。\n- 新しい表示名は、ソースで各パラメータの実際の役割を確認したうえで、区別できる名前にすること。命名の根拠を DECISIONS.md に記録すること。\n- PARAMS.md と SPEC.md の該当箇所も合わせて更新すること。\n- 可能ならビルドが通ることを確認すること。\n- 変更はローカルにコミットすること（pushはしない）。001で未コミットのドキュメント変更が残っている場合は、それも含めて整理してコミットすること。\n\n終わったら HANDOFF.md を更新し、やったこと・決めたこと・残課題を簡潔に報告してください。",
+  "timeout_sec": 1800,
+  "worktree": false
+}
